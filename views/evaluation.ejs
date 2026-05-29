@@ -1,0 +1,243 @@
+<%- include("partials/header.ejs") %>
+<style>
+        .card {
+          border: none;
+          backdrop-filter: blur(10px);
+        }
+
+        .form-range {
+          cursor: pointer;
+        }
+
+        .form-range::-webkit-slider-thumb {
+          width: 20px;
+          height: 20px;
+        }
+
+        .badge {
+          font-size: 0.9rem;
+          font-weight: 600;
+        }
+
+        .form-label {
+          margin-bottom: 0.75rem;
+        }
+</style>
+
+
+<div class="container my-5 d-flex justify-content-center">
+  <div class="card shadow-lg rounded-4 p-4 w-100" style="max-width:600px;">
+
+    <h4 class="text-center fw-bold mb-4">
+      <i class="bi bi-star-fill text-warning"></i>
+      Αξιολόγηση Τεχνίτη
+    </h4>
+
+    <% if (query.success) { %>
+        <div class="alert alert-success text-center">
+          ✔ Η αξιολόγηση υποβλήθηκε επιτυχώς!
+        </div>
+      <% } %>
+
+      <% if (query.error === "already-reviewed") { %>
+        <div class="alert alert-danger text-center">
+          ⚠ Έχετε ήδη αξιολογήσει αυτόν τον τεχνίτη
+        </div>
+      <% } %>
+
+      <% if (query.error === "server") { %>
+        <div class="alert alert-danger text-center">
+          ❌ Σφάλμα διακομιστή. Δοκιμάστε ξανά.
+        </div>
+      <% } %>
+     <form action="/evaluation/<%= technicianId  %>" method="POST" class="row g-3"> 
+    <!-- <form action="/evaluation/" method="POST" class="row g-3"> -->
+
+      <!-- Reliability -->
+    <div class="col-12">
+        <label class="form-label d-flex justify-content-between align-items-center">
+        <span>Αξιοπιστία</span>
+        <span id="reliabilityBadge" class="badge bg-primary rounded-pill px-3">
+        3 · Καλή
+        </span>
+        </label>
+
+        <input
+            type="range"
+            id="reliability"
+            name="reliability"
+            min="1"
+            max="5"
+            value="3"
+            class="form-range">
+
+        <div class="d-flex justify-content-between text-muted small">
+          <span>1</span>
+          <span>2</span>
+          <span>3</span>
+          <span>4</span>
+          <span>5</span>
+        </div>
+    </div>
+
+      <!-- Consistency -->
+  <div class="col-12">
+    <label class="form-label d-flex justify-content-between align-items-center">
+      <span>Συνέπεια</span>
+      <span id="consistencyBadge" class="badge bg-primary rounded-pill px-3">
+        3 · Καλή
+      </span>
+    </label>
+
+    <input
+      type="range"
+      id="consistency"
+      name="consistency"
+      min="1"
+      max="5"
+      value="3"
+      class="form-range">
+
+    <div class="d-flex justify-content-between text-muted small">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+    </div>
+  </div>
+
+    <!-- Quality -->
+    <div class="col-12">
+      <label class="form-label d-flex justify-content-between align-items-center">
+        <span>Ποιότητα</span>
+        <span id="qualityBadge" class="badge bg-primary rounded-pill px-3">
+          3 · Καλή
+        </span>
+      </label>
+
+      <input
+        type="range"
+        id="quality"
+        name="quality"
+        min="1"
+        max="5"
+        value="3"
+        class="form-range">
+
+      <div class="d-flex justify-content-between text-muted small">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+      </div>
+    </div>
+
+    <!-- Response -->
+    <div class="col-12">
+      <label class="form-label d-flex justify-content-between align-items-center">
+        <span>Απόκριση</span>
+        <span id="responseBadge" class="badge bg-primary rounded-pill px-3">
+          3 · Καλή
+        </span>
+      </label>
+
+      <input
+        type="range"
+        id="response"
+        name="response"
+        min="1"
+        max="5"
+        value="3"
+        class="form-range">
+
+      <div class="d-flex justify-content-between text-muted small">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+      </div>
+    </div>
+
+    <!-- Price -->
+    <div class="col-12">
+      <label class="form-label d-flex justify-content-between align-items-center">
+        <span>Τιμή vs Συμφωνία</span>
+        <span id="priceBadge" class="badge bg-primary rounded-pill px-3">
+          3 · Καλή
+        </span>
+      </label>
+
+      <input
+        type="range"
+        id="price"
+        name="price"
+        min="1"
+        max="5"
+        value="3"
+        class="form-range">
+
+      <div class="d-flex justify-content-between text-muted small">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+      </div>
+    </div>
+      <!-- Completed -->
+      <div class="col-12">
+        <label class="form-label">Ολοκληρώθηκε το έργο;</label>
+        <select name="completed" class="form-select">
+          <option value="true">Ναι</option>
+          <option value="false">Όχι</option>
+        </select>
+      </div>
+
+      <!-- Days -->
+      <div class="col-12">
+        <label class="form-label">Ημέρες ολοκλήρωσης</label>
+        <input type="number" name="days" class="form-control">
+      </div>
+
+      <!-- Comment -->
+      <div class="col-12">
+        <label class="form-label">Σχόλιο</label>
+        <textarea name="comment" class="form-control"></textarea>
+      </div>
+
+      <button class="btn btn-success w-100 mt-3 rounded-pill">
+        Υποβολή Αξιολόγησης
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") %>
+
+<script>
+function setupRating(sliderId, badgeId) {
+  const slider = document.getElementById(sliderId);
+  const badge = document.getElementById(badgeId);
+
+  const labels = {
+    1: "Πολύ Κακή",
+    2: "Κακή",
+    3: "Καλή",
+    4: "Πολύ Καλή",
+    5: "Άριστη"
+  };
+
+ function update() {
+      badge.textContent = `${slider.value} · ${labels[slider.value]}`;
+
+      badge.className = "badge rounded-pill px-3";
+
+      if (slider.value <= 2) {
+        badge.classList.add("bg-danger");
+      } else if (slider.value == 3) {
+        badge.classList.add("bg-warning", "text-dark");
+      } else {
+        badge.classList.add("bg-success");
+      }
+    }
+
+  slider.addEventListener("input", update);
+  update();
+}
+
+
+setupRating("reliability", "reliabilityBadge");
+setupRating("consistency", "consistencyBadge");
+setupRating("quality", "qualityBadge");
+setupRating("response", "responseBadge");
+setupRating("price", "priceBadge");
+</script>
